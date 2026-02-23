@@ -1,10 +1,9 @@
 import React, { useState } from 'react';
-import { useNavigate, useLocation } from 'react-router-dom';
+import { useLocation } from 'react-router-dom';
 import Sidebar from '../components/Sidebar';
 import Header from '../components/Header';
 
 const GradeAssignment = () => {
-  const navigate = useNavigate();
   const location = useLocation();
   const user = JSON.parse(localStorage.getItem('user') || '{}');
   const assignment = location.state?.assignment;
@@ -56,9 +55,12 @@ const GradeAssignment = () => {
       <Sidebar role="teacher" userName={user.name} />
       <div className="main-content">
         <Header title="Grade Submissions" />
+
         <div className="content">
-          <h2 className="mb-20">{assignment?.title || 'Assignment Submissions'}</h2>
-          
+          <h2 className="mb-20">
+            {assignment?.title || 'Assignment Submissions'}
+          </h2>
+
           <div className="table-container">
             <table>
               <thead>
@@ -70,6 +72,7 @@ const GradeAssignment = () => {
                   <th>Action</th>
                 </tr>
               </thead>
+
               <tbody>
                 {submissions.map((submission) => (
                   <tr key={submission.id}>
@@ -77,7 +80,9 @@ const GradeAssignment = () => {
                     <td>{submission.submittedDate}</td>
                     <td>{submission.fileName}</td>
                     <td>
-                      <span className={`badge badge-${submission.status.toLowerCase()}`}>
+                      <span
+                        className={`badge badge-${submission.status.toLowerCase()}`}
+                      >
                         {submission.status}
                       </span>
                     </td>
@@ -97,7 +102,10 @@ const GradeAssignment = () => {
 
           {selectedSubmission && (
             <div className="form-container mt-20">
-              <h2>Grade Submission - {selectedSubmission.studentName}</h2>
+              <h2>
+                Grade Submission – {selectedSubmission.studentName}
+              </h2>
+
               <form onSubmit={handleSubmitGrade}>
                 <div className="form-group">
                   <label>Marks</label>
@@ -109,6 +117,7 @@ const GradeAssignment = () => {
                     required
                   />
                 </div>
+
                 <div className="form-group">
                   <label>Feedback</label>
                   <textarea
@@ -119,6 +128,7 @@ const GradeAssignment = () => {
                     required
                   />
                 </div>
+
                 <button type="submit" className="btn btn-secondary">
                   Submit Grade
                 </button>
